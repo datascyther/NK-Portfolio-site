@@ -24,23 +24,23 @@ function resolvePage(pathname: string): PageKind {
 
 const pageDetails: Record<PageKind, { title: string; description: string }> = {
   home: {
-    title: "madewithnk · Nishant K. (Portfolio 2026)",
+    title: "Nishant K. (Nishant Kumar) | AI Creator & Product Builder",
     description:
-      "Nishant K. (NK) · Building AI products · Explaining AI without the hype (171K+ Subscribers / 81M+ Views) · Writing about life, ideas & human nature.",
+      "Nishant K. (Nishant Kumar), also known as madewithnk, is an AI creator and product builder behind Jouspace.",
   },
   about: {
-    title: "About · Nishant K.",
-    description: "About Nishant K., an AI product engineer, creator, and writer based in Greater Delhi.",
+    title: "About Nishant K. (Nishant Kumar) | madewithnk",
+    description: "Meet Nishant K. (Nishant Kumar), an AI creator and product builder known as madewithnk.",
   },
   work: {
-    title: "Work · madewithnk",
+    title: "Work by Nishant K. | madewithnk",
     description:
       "Selected AI products (Jouspace), YouTube essays (171K+ subscribers), and writing on Substack by NK.",
   },
   jouspace: {
-    title: "Jouspace Case Study · madewithnk",
+    title: "Jouspace Case Study | Nishant K. (madewithnk)",
     description:
-      "How NK built Jouspace, an open-source (MIT) AI journaling app for Web (PWA) and Android (APK) with zero server retention and 156 automated tests.",
+      "Explore how Nishant K. built Jouspace, an open-source AI journal for reflection on the web and Android.",
   },
 };
 
@@ -109,6 +109,8 @@ function Portfolio() {
   useEffect(() => {
     const { title, description } = pageDetails[page];
     document.title = title;
+    const canonicalPaths: Record<PageKind, string> = { home: "/", about: "/about", work: "/work", jouspace: "/work/jouspace" };
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://madewithnk.web.app${canonicalPaths[page]}`);
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", description);
