@@ -1,0 +1,108 @@
+/* Fit the existing composition to phone widths without changing its section order. */
+@media (max-width: 760px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html {
+    scrollbar-gutter: auto;
+  }
+
+  .site-header {
+    background: var(--color-surface-raised);
+    transition-property: background-color, color;
+    view-transition-name: none;
+  }
+
+  .site-header--dark {
+    background: var(--color-surface-base);
+  }
+
+  .work-band--animated .work-header {
+    position: relative;
+    top: auto;
+  }
+
+  .work-card-top {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .work-card-cat {
+    white-space: normal;
+  }
+
+  .bio-text {
+    text-align: start;
+  }
+
+  .bio-char {
+    color: color-mix(
+      in srgb,
+      var(--color-text-primary) clamp(0%, calc((var(--bio-progress, 0) - var(--bio-index)) * 12.5%), 100%),
+      #727272
+    );
+  }
+
+  .exp-trigger {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    row-gap: 4px;
+  }
+
+  .exp-trigger .disclosure-date {
+    grid-area: 2 / 1;
+  }
+
+  .exp-plus-icon {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .footer-email-btn {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  .image-dialog {
+    inset: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+    max-height: calc(100dvh - max(12px, env(safe-area-inset-top)) - max(12px, env(safe-area-inset-bottom)));
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0;
+  }
+
+  .nav-brand,
+  .nav-links .slot-link,
+  .nav-status,
+  .nav-right-cluster .sound-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav-links {
+    gap: clamp(0px, calc((100vw - 320px) * 0.12), 14px);
+  }
+
+  .nav-links .slot-link {
+    padding-inline: 1px;
+    font-size: clamp(12px, 3.1vw, 14px);
+  }
+
+  .nav-status-label,
+  .nav-right-cluster .sound-toggle-label {
+    display: none;
+  }
+
+  .nav-right-cluster {
+    gap: 0;
+  }
+
+  .nav-right-cluster .sound-toggle {
+    justify-content: center;
+  }
+
+  .nav-status {
+    justify-content: flex-end;
+  }
+}

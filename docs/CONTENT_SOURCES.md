@@ -39,7 +39,7 @@ The portfolio distinguishes writing on-device from optional remote AI processing
 
 ## Assets
 
-Product images and the portrait were supplied directly by the user. Optimized copies are stored in `public/images/`; originals in Downloads are unchanged. Four views (Home, Memory, AI, Journal) are used to demonstrate the product rather than every supplied image.
+The portfolio uses the supplied Jouspace images and the existing YouTube video thumbnail. The Jouspace case study includes four product screens (Home, Memory, AI, and Journal). The standalone portrait is absent from the rendered pages.
 
 ## Final hiring improvements
 

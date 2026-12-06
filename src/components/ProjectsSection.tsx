@@ -1,335 +1,304 @@
 import { useRef, useState } from "react";
 import {
-  engineeringDecisions,
-  flagship,
-  pipeline,
-  projects,
-} from "../data/portfolio";
-import { Arrow, FadeIn, SectionIntro } from "./Editorial";
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { workItems, type WorkCategory, type WorkItem } from "../data/portfolio";
+import GridRails from "./GridRails";
 
-const sourceUrl = (path: string) => `${flagship.repository}/blob/main/${path}`;
+type FilterValue = "All" | WorkCategory;
+type ViewMode = "Grid" | "List";
 
-function ProductGallery() {
-  const [selected, setSelected] = useState(0);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const shot = flagship.screenshots[selected];
+const FILTERS: FilterValue[] = ["All", "Product", "Videos", "Writing"];
+
+function FilterTab({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
   return (
-    <div className="product-gallery">
-      <button
-        className="product-image-button"
-        onClick={() => dialogRef.current?.showModal()}
-        aria-label={`Enlarge Jouspace ${shot.name} image`}
-      >
-        <img
-          key={shot.image}
-          className="product-image"
-          src={shot.image}
-          alt={shot.alt}
-          width="1254"
-          height="1254"
-          fetchPriority="high"
-          sizes="(max-width: 760px) 100vw, 60vw"
-        />
-        <span className="image-expand" aria-hidden="true">
-          <svg
-            width="17"
-            height="17"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          >
-            <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
-          </svg>
-        </span>
-      </button>
-      <div
-        className="gallery-controls"
-        role="group"
-        aria-label="Jouspace product views"
-      >
-        {flagship.screenshots.map((item, index) => (
-          <button
-            key={item.name}
-            aria-pressed={selected === index}
-            onClick={() => setSelected(index)}
-          >
-            <span className="gallery-number">0{index + 1}</span>
-            {item.name}
-          </button>
-        ))}
-      </div>
-      <p className="gallery-caption" aria-live="polite">
-        {shot.caption}
-      </p>
-      <dialog
-        className="image-dialog"
-        ref={dialogRef}
-        aria-label={`Jouspace ${shot.name} image`}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) dialogRef.current?.close();
-        }}
-      >
-        <button
-          className="dialog-close"
-          onClick={() => dialogRef.current?.close()}
-          autoFocus
-        >
-          Close <span aria-hidden="true">×</span>
-        </button>
-        <img src={shot.image} alt={shot.alt} width="1254" height="1254" />
-        <p>{shot.caption}</p>
-      </dialog>
-    </div>
+    <button
+      type="button"
+      className={`filter-tab ${active ? "filter-tab--active" : ""}`}
+      aria-pressed={active}
+      onClick={onClick}
+    >
+      <span className="filter-paren" aria-hidden="true">
+        {active ? "(" : ""}
+      </span>
+      <span>{label}</span>
+      <span className="filter-paren" aria-hidden="true">
+        {active ? ")" : ""}
+      </span>
+    </button>
   );
 }
 
-function Architecture() {
-  const [stage, setStage] = useState(0);
-  const current = pipeline[stage];
+function WorkCard({ item, slotIndex }: { item: WorkItem; slotIndex: number }) {
+  const alignClass = slotIndex % 2 === 0 ? "work-scroll-row--left" : "work-scroll-row--right";
+  const cursorType = item.category === "Videos" ? "watch" : "read";
+
   return (
-    <div className="architecture">
-      <div className="architecture-heading">
-        <p className="eyebrow">Under the interface</p>
-        <h4>
-          From entry to <span className="type-accent">insight.</span>
-        </h4>
-        <p>Five stages. One clear request lifecycle.</p>
-      </div>
-      <div className="architecture-body">
-        <div
-          className="pipeline"
-          role="group"
-          aria-label="Explore the AI request pipeline"
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      className={`work-scroll-row ${alignClass}`}
+    >
+      <article className={`work-card work-card--${item.aspect}`}>
+        <a
+          href={item.href}
+          className="work-card-link"
+          data-cursor={cursorType}
+          target={item.external ? "_blank" : undefined}
+          rel={item.external ? "noreferrer" : undefined}
         >
-          {pipeline.map((item, index) => (
-            <button
-              key={item.name}
-              aria-pressed={stage === index}
-              onClick={() => setStage(index)}
-            >
-              <span>0{index + 1}</span>
-              {item.name}
-              {index < pipeline.length - 1 && (
-                <span className="pipeline-arrow" aria-hidden="true">
-                  →
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
-        <div className="pipeline-detail" aria-live="polite">
-          <div>
-            <p className="eyebrow">{current.label}</p>
-            <p>{current.detail}</p>
+          <div className={`work-card-media work-card-media--${item.aspect}`}>
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.imageAlt ?? item.title}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <div className="work-card-poster">
+                <span className="work-card-poster-index">({item.index})</span>
+                <span className="work-card-poster-title">{item.title}</span>
+                <div className="work-card-poster-meta">
+                  {item.posterTags?.map((tag) => (
+                    <span key={tag} className="work-card-poster-chip">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          <a
-            className="source-path"
-            href={sourceUrl(current.path)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <code>{current.path}</code>
-            <Arrow diagonal />
-          </a>
-        </div>
-      </div>
-    </div>
+
+          <div className="work-card-details">
+            <div className="work-card-top">
+              <h3 className="work-card-title">{item.title}</h3>
+              <span className="work-card-cat">({item.categoryLabel})</span>
+            </div>
+            <p className="work-card-desc">{item.description}</p>
+          </div>
+        </a>
+      </article>
+    </motion.div>
   );
 }
 
-export default function ProjectsSection() {
+function WorkListRow({ item }: { item: WorkItem }) {
+  const [hovered, setHovered] = useState(false);
+  const cursorType = item.category === "Videos" ? "watch" : "read";
+
   return (
-    <section id="work" className="shell section work-section">
-      <SectionIntro
-        number="01"
-        label="What I’ve built"
-        title={
-          <>
-            Ideas, <span className="type-accent">made real.</span>
-          </>
-        }
+    <a
+      role="listitem"
+      href={item.href}
+      className="work-list-row"
+      data-cursor={cursorType}
+      target={item.external ? "_blank" : undefined}
+      rel={item.external ? "noreferrer" : undefined}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+    >
+      <div className="work-list-text">
+        <span
+          className={`work-list-marker ${hovered ? "work-list-marker--active" : ""}`}
+          aria-hidden="true"
+        />
+        <div className="work-list-headline">
+          <span className="work-list-title">{item.title}</span>
+          <span className="work-list-cat">({item.categoryLabel})</span>
+        </div>
+        <p className="work-list-desc">{item.description}</p>
+      </div>
+
+      <div
+        className={`work-list-preview ${hovered ? "work-list-preview--visible" : ""}`}
+        aria-hidden="true"
       >
-        An independent product, spanning the user experience, AI runtime, and
-        release engineering.
-      </SectionIntro>
-      <article
-        id="jouspace"
-        className="flagship"
-        aria-labelledby="jouspace-title"
-      >
-        <FadeIn className="flagship-main">
-          <div className="project-intro">
-            <div className="project-kicker">
-              <span className="eyebrow">Featured project / 001</span>
-              <span className="project-open-source">
-                <span /> Open source
-              </span>
+        <div className="work-list-preview-frame">
+          {item.image ? (
+            <img src={item.image} alt="" loading="lazy" decoding="async" />
+          ) : (
+            <div className="work-card-poster work-card-poster--compact">
+              <span className="work-card-poster-index">({item.index})</span>
+              <span className="work-card-poster-title">{item.title}</span>
             </div>
-            <div>
-              <h3 id="jouspace-title">
-                Jouspace<span className="project-title-dot">.</span>
-              </h3>
-              <p className="project-tagline">
-                A quieter space.
-                <br /> A little more{" "}
-                <span className="type-accent">perspective.</span>
-              </p>
-              <p className="project-description">
-                A journal that connects your thoughts over time. Writing stays
-                on your device by default; optional sync and AI reflections add
-                context when you choose.
-              </p>
-            </div>
-            <dl className="project-specs">
-              <div>
-                <dt>My role</dt>
-                <dd>{flagship.role}</dd>
-              </div>
-              <div>
-                <dt>Platforms</dt>
-                <dd>{flagship.platforms}</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Product, systems & experience</dd>
-              </div>
-            </dl>
-            <div className="project-links">
-              <a
-                className="button button-primary"
-                href={flagship.website}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open web app <Arrow diagonal />
-              </a>
-              <a
-                className="text-link"
-                href={flagship.repository}
-                target="_blank"
-                rel="noreferrer"
-              >
-                View source <Arrow diagonal />
-              </a>
-            </div>
-            <p className="project-stack">
-              React / TypeScript / Capacitor
-              <br />
-              Firebase / Cloudflare Workers / NVIDIA NIM
+          )}
+        </div>
+      </div>
+    </a>
+  );
+}
+
+export default function ProjectsSection({
+  standalone = false,
+  onDarkZoneChange,
+}: {
+  standalone?: boolean;
+  onDarkZoneChange?: (isDark: boolean) => void;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion() ?? false;
+  const [filter, setFilter] = useState<FilterValue>("All");
+  const [view, setView] = useState<ViewMode>("Grid");
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Exact sahor.work Circle scroll scale: 0 -> 8 -> 8 -> 0 with dedicated Circle In / Circle Out runways
+  const rawCircleScale = useTransform(
+    scrollYProgress,
+    [0.01, 0.13, 0.85, 0.97],
+    [0, 8, 8, 0]
+  );
+  const circleScale = useSpring(rawCircleScale, {
+    stiffness: 420,
+    damping: 52,
+    mass: 0.9,
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (standalone) return;
+    onDarkZoneChange?.(v > 0.1 && v < 0.88);
+  });
+
+  const visibleItems =
+    filter === "All"
+      ? workItems
+      : workItems.filter((item) => item.category === filter);
+
+  const useDynamicCircle = !standalone && !prefersReduced;
+
+  return (
+    <section
+      ref={sectionRef}
+      id="work"
+      className={`work-band surface-dark ${standalone ? "work-band--standalone" : ""}`}
+      data-cursor="dark"
+      aria-labelledby="work-heading"
+      tabIndex={-1}
+    >
+      {/* Scroll-driven 434px Expanding Black Circle (exact sahor.work Circle / Circle Out) */}
+      {useDynamicCircle ? (
+        <div className="work-circle-sticky" aria-hidden="true">
+          <motion.div
+            className="work-circle-orb"
+            style={{ scale: circleScale }}
+          />
+        </div>
+      ) : (
+        <div className="work-solid-backdrop" aria-hidden="true" />
+      )}
+
+      <GridRails tone="dark" />
+
+      <motion.div className="shell work-inner">
+        <header className="work-header">
+          <div className="work-title-lockup">
+            {standalone ? (
+              <h1 id="work-heading" className="work-title">
+                Work
+              </h1>
+            ) : (
+              <h2 id="work-heading" className="work-title">
+                Work
+              </h2>
+            )}
+            <p className="work-selected-outline" aria-hidden="true">
+              Selected
             </p>
           </div>
-          <ProductGallery />
-        </FadeIn>
-        <FadeIn className="engineering-section">
-          <div className="engineering-header">
-            <p className="eyebrow">The engineering behind it</p>
-            <a
-              className="text-link"
-              href={`${flagship.repository}/blob/main/PROJECT_OVERVIEW.md`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Technical overview <Arrow diagonal />
-            </a>
-          </div>
-          <div className="decision-grid">
-            {engineeringDecisions.map((decision) => (
-              <a
-                key={decision.number}
-                className="decision"
-                href={sourceUrl(decision.path)}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div className="decision-top">
-                  <span className="eyebrow">{decision.number}</span>
-                  <Arrow diagonal />
-                </div>
-                <h4>{decision.title}</h4>
-                <p>{decision.description}</p>
-                <span className="decision-source">
-                  Explore the implementation
-                </span>
-              </a>
+        </header>
+
+        <div className="work-controls">
+          <div className="work-control-group" role="group" aria-label="Filter work by category">
+            <span className="work-control-label">Filter:</span>
+            {FILTERS.map((cat) => (
+              <FilterTab
+                key={cat}
+                label={cat}
+                active={filter === cat}
+                onClick={() => setFilter(cat)}
+              />
             ))}
           </div>
-          <div className="decision-story">
-            <div>
-              <p className="eyebrow">One engineering trade-off</p>
-              <h4>Writing first. Sync second.</h4>
-            </div>
-            <div className="decision-story-copy">
-              <p><strong>The problem.</strong> Saving a journal entry should not depend on a round trip to a server.</p>
-              <p><strong>The choice.</strong> A cloud-first design would put the network on the write path. Jouspace instead reads and writes locally, with optional Firestore sync running in the background.</p>
-              <p><strong>The cost.</strong> Sync needs its own conflict and deletion handling. The implementation uses timestamp-based merges and deletion tombstones; it does not merge concurrent edits character by character. AI reflections and cloud sync still need a connection.</p>
-              <a className="text-link" href={sourceUrl("src/store/cloudSync.ts")} target="_blank" rel="noreferrer">Read the sync implementation <Arrow diagonal /></a>
-            </div>
+
+          <div className="work-control-group" role="group" aria-label="Switch work layout">
+            <span className="work-control-label">View:</span>
+            {(["Grid", "List"] as const).map((mode) => (
+              <FilterTab
+                key={mode}
+                label={mode}
+                active={view === mode}
+                onClick={() => setView(mode)}
+              />
+            ))}
           </div>
-          <Architecture />
-          <details className="project-notes">
-            <summary>
-              Scope & product boundaries <span aria-hidden="true">+</span>
-            </summary>
-            <div className="scope-grid">
-              <div>
-                <h4>Built and available</h4>
-                <p>
-                  Local journal storage, theme-based memory threads, optional
-                  Firebase sync, five streamed AI capabilities, and a shared web
-                  and Android codebase with automated checks.
-                </p>
-              </div>
-              <div>
-                <h4>Deliberate boundaries</h4>
-                <p>
-                  AI reflections and cloud sync require a network. Entries sent
-                  to AI leave the device for processing. Local storage is not
-                  encrypted at rest; a web service worker and additional model
-                  providers remain roadmap work.
-                </p>
-                <a
-                  className="text-link"
-                  href={`${flagship.repository}/blob/main/PROJECT_OVERVIEW.md`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Read the documented scope <Arrow diagonal />
-                </a>
-              </div>
-            </div>
-          </details>
-        </FadeIn>
-      </article>
-      <FadeIn className="other-work">
-        <div className="other-work-heading">
-          <p className="eyebrow">Further explorations</p>
-          <span className="eyebrow">Interaction</span>
         </div>
-        {projects.slice(1).map((project) => (
-          <details className="project-row" key={project.index}>
-            <summary>
-              <span className="project-row-index">/{project.index}</span>
-              <div>
-                <h3>{project.title}</h3>
-                <p>{project.stack.slice(0, 4).join(" / ")}</p>
-              </div>
-              <span className="project-row-period">{project.period}</span>
-              <span className="details-plus" aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <div className="project-row-body">
-              <p>{project.summary}</p>
-              <ul>
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </div>
-          </details>
-        ))}
-      </FadeIn>
+
+        <AnimatePresence mode="wait">
+          {visibleItems.length === 0 ? (
+            <motion.p
+              key="empty"
+              className="work-empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+            >
+              No items match this filter yet.
+            </motion.p>
+          ) : view === "Grid" ? (
+            <motion.div
+              key={`grid-${filter}`}
+              className="work-cards-stream"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+            >
+              {visibleItems.map((item, idx) => (
+                <WorkCard key={item.id} item={item} slotIndex={idx} />
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key={`list-${filter}`}
+              className="work-list"
+              role="list"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+            >
+              {visibleItems.map((item) => (
+                <WorkListRow key={item.id} item={item} />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+
+      {useDynamicCircle && <div className="work-circle-out" aria-hidden="true" />}
     </section>
   );
 }

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 
-/** Subscribe to a CSS media query. SSR-safe (defaults to false). */
+/** Read the current CSS media query and subscribe to changes. */
 export function useMedia(query: string): boolean {
-  const [matches, setMatches] = useState(false);
+  const [matches, setMatches] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia(query).matches,
+  );
 
   useEffect(() => {
     const mql = window.matchMedia(query);

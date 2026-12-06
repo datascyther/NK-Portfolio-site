@@ -1,6 +1,6 @@
 # NK Portfolio
 
-NK’s portfolio, designed for hiring managers in AI and product engineering. An editorial introduction leads into Jouspace: a product gallery, implementation decisions, and an interactive AI request pipeline. Experience, a concise closing biography, education, and contact follow. The small portrait appears in the hero.
+NK’s personal site brings together projects, technology videos, and writing. The homepage opens with a Jouspace composition and a filterable gallery of work, followed by writing, About, and contact. Story contains the personal background, experience, education, and résumé. The Jouspace case study is a separate page with product screens and engineering decisions.
 
 Upstream repository: [datascyther/NK-Portfolio-site](https://github.com/datascyther/NK-Portfolio-site).
 
@@ -23,36 +23,46 @@ The production bundle goes to `dist/`. Firebase hosting configuration remains in
 
 ## Typography
 
-Neue Montreal is used throughout, with upright headings, a single font family, and larger body and metadata text. The variable WOFF2 file is served locally from `public/fonts/`; see its README for asset provenance.
+The site uses local Inter for body copy and controls, and italic EB Garamond paired with Inter for display typography. The visual system is documented in [docs/DESIGN.md](docs/DESIGN.md). See `public/fonts/README.md` for provenance and licenses.
+
+## Routes
+
+| Path | Content |
+| --- | --- |
+| `/` | Introduction, selected work, writing, About, and contact |
+| `/work` | Standalone work gallery |
+| `/story` | Background, experience, education, and résumé |
+| `/work/jouspace` | Product case study, screenshot gallery, and AI request pipeline |
+
+`/about` continues to show Story. The earlier `/#about` and `/#experience` links lead to their corresponding Story sections. The site opens in light mode until the visitor chooses a shared appearance preference.
 
 ## Stack
 
-React 19, TypeScript 5.9, Vite 7, Tailwind CSS 4, and Framer Motion for short entry transitions. The current design uses native scrolling and the system cursor. It supports persistent light/dark themes and reduced motion preferences. `vite-plugin-singlefile` inlines the production JavaScript and CSS; images remain external.
+React 19, TypeScript 5.9, Vite 7, and Tailwind CSS 4. The current design uses native scrolling, responsive layouts, and native buttons, disclosures, and dialogs. Motion respects the operating system’s reduced-motion preference. `vite-plugin-singlefile` inlines the production JavaScript and CSS. Images and fonts are served as separate assets.
 
 ## Editing map
 
 | File                                   | Purpose                                                                                                 |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `src/App.tsx`                          | Section order and application layout                                                                    |
+| `src/portfolio/Portfolio.tsx`                          | Route selection, page metadata, and shared layout                                                       |
 | `src/data/portfolio.ts`                | Profile, experience, projects, education, Jouspace assets, engineering decisions, pipeline descriptions |
-| `src/index.css`                        | Theme tokens, typography, layout, responsive rules                                                      |
-| `src/components/Nav.tsx`               | Desktop navigation, mobile disclosure menu, theme control                                               |
-| `src/components/Hero.tsx`              | Introductory headline and positioning                                                                   |
-| `src/components/ProjectsSection.tsx`   | Jouspace case study, gallery and native image dialog, pipeline, other projects                          |
-| `src/components/ExperienceSection.tsx` | Experience list using date ranges                                                                       |
-| `src/components/About.tsx`             | Closing biography, full name, education                                                                    |
-| `src/components/Contact.tsx`           | Hiring-focused contact, email copy control, social links                                                |
-| `src/components/Editorial.tsx`         | Shared section intro, arrow, reduced-motion-aware reveal                                                |
+| `src/index.css`                        | Theme tokens, typography, controls, navigation, and footer                                             |
+| `src/home.css`                         | Homepage and work gallery layouts                                                                     |
+| `src/pages.css`                        | Story, case study, and footer layouts                                                                     |
+| `src/portfolio/Masthead.tsx`               | Work and Story navigation, contact anchor, and appearance control                                      |
+| `src/portfolio/HeroStage.tsx`              | NK introduction and Jouspace composition                                                                       |
+| `src/portfolio/WorkGallery.tsx`   | Work filters, layout controls, and experiment disclosures                                                 |
+| `src/components/JouspaceCaseStudy.tsx` | Product narrative, engineering decisions, and interactive pipeline                                     |
+| `src/components/ProductGallery.tsx`    | Screenshot switching and native image dialog                                                            |
+| `src/components/ExperienceSection.tsx` | Expandable roles on Story                                                                               |
+| `src/components/About.tsx`             | Story, education, skills, and résumé                                                                    |
+| `src/portfolio/EmailFooter.tsx`           | Contact, email copy control, and social links                                                           |
+| `src/components/Editorial.tsx`         | Shared arrow icon                                                                                       |
 | `src/hooks/useTheme.ts`                | Theme state, persistence, browser theme color                                                           |
 | `public/images/jouspace/`              | Optimized copies of user-supplied product visuals                                                       |
-| `public/images/about-portrait.png`     | Optimized user-supplied About portrait                                                                  |
 
 The earlier cursor, marquee, tilt, reveal, and media-query helpers are retained in the source folder but are not mounted by the current layout.
 
 ## Content evidence
 
 The Jouspace case study is grounded in the public repository and source modules, reviewed on November 14, 2026. See `docs/CONTENT_SOURCES.md` for the source map and scope notes. Other experience, education, and audience figures come from the supplied portfolio and have not been independently verified.
-
-## Surface finish
-
-A faint static paper-grain SVG sits behind the content, with separate opacity values for light and dark modes. It does not intercept interaction or animate, and is disabled for print and forced-color displays. The asset is `public/textures/paper-grain.svg`.

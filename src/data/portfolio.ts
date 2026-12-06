@@ -2,43 +2,58 @@ export const profile = {
   name: "NK",
   firstName: "NK",
   fullName: "Nishant Kumar",
+  shortName: "Nishant K.",
   pronouns: "He/Him",
-  headline: "I build thoughtful AI products from concept to release.",
   role: "AI Product Engineer",
-  motto: ["Build.", "Learn.", "Ship."],
+  headline:
+    "Building AI products · Explaining AI without the hype · YouTube Creator (171K+ Subscribers) · Writing about life, ideas & human nature.",
+  thesis: "AI useful with your data, not extractive of it.",
+  motto: ["Build.", "Question.", "Ship."],
   location: "Greater Delhi Area, India",
   email: "hello.nishantk@proton.me",
-  resume: "/NK-Resume.pdf?v=20261115",
+  personalSite: "https://madewithnk.web.app",
+  resume: "/NK-Resume.pdf?v=20261205",
   x: "https://x.com/madewithnk",
   github: "https://github.com/DataScyther",
   linkedin: "https://www.linkedin.com/in/madewithnk/",
   instagram: "https://www.instagram.com/madewithnk/",
   youtube: "https://www.youtube.com/@madewithnk",
+  reddit: "https://www.reddit.com/user/madewithnk/",
+  substack: "https://substack.com/@madewithnk",
 
-  about: [
-    "Running @madewithnk has taught me to pay attention to how people respond to an idea. I study retention, experiment with formats, and use what I learn to decide what to improve. That habit has shaped how I approach product work, too.",
-    "I enjoy working through the decisions behind a product: what to build first, what context an AI system needs, and how to make the result clear to the person using it. Understanding those trade-offs is as much a part of the work as writing the code.",
-  ],
+  bio: "Hi, I’m NK—building things with AI, explaining technology without the hype, and writing from life. Questioning almost everything.",
 
   focus: [
     "AI Product Engineering",
-    "AI Systems & Orchestration",
-    "Full-Stack Product Development",
-    "Product Strategy & Execution",
+    "LLMOps & Orchestration",
+    "RAG & Agentic Systems",
+    "LLM Evaluation & Streaming",
   ],
 
   topSkills: [
-    "AI Product Engineering",
-    "LLM Orchestration",
-    "RAG & Memory Systems",
-    "React / TypeScript",
-    "Product Architecture",
+    "LLMOps & Orchestration",
+    "RAG & Vector Search",
+    "Agentic AI & Tool-Use",
+    "LLM Evaluation",
+    "TypeScript / React 19",
+    "Cloudflare Workers",
+    "Writing & Storytelling",
   ],
 };
 
-export const stats = [{ value: "170K+", label: "YouTube subscribers" }];
+export const stats = [
+  { value: "171K+", label: "YouTube subscribers" },
+  { value: "81M+", label: "Total channel views" },
+];
+
+export const featuredVideo = {
+  title: "Why Big Tech Is Secretly Replacing Chatbots",
+  url: "https://www.youtube.com/watch?v=f7_jzgV4tRA",
+  image: "/images/experience/chatbots-video.webp",
+};
 
 export interface Experience {
+  area: "videos" | "products" | "teams";
   role: string;
   company: string;
   type?: string;
@@ -51,6 +66,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    area: "teams",
     role: "AI-Native Founder’s Office Intern",
     company: "Stealth AI Startup",
     type: "Internship",
@@ -58,44 +74,83 @@ export const experiences: Experience[] = [
     location: "Gurugram, Haryana, India",
     mode: "On-site",
     description:
-      "Lead marketing strategy for the startup’s online presence and social media. Contribute to core product strategy across LLM and model choices, product engineering priorities, and strategic operations.",
+      "Own AI product strategy, LLM and model evaluation, and product engineering priorities alongside the founder while leading online positioning, narrative, and social growth.",
     current: true,
   },
   {
-    role: "YouTuber (AI & Tech)",
+    area: "videos",
+    role: "Founder & YouTuber (@madewithnk)",
     company: "YouTube",
     period: "Sep 2022 — Present",
     location: "Greater Delhi Area, India",
     description:
-      "Run @madewithnk, an AI and technology channel grown to 170K+ subscribers. Treat content like a product: analyze retention, test topics and formats, retire what doesn’t work, and improve what resonates.",
+      "Grew an independent AI and technology channel from zero to 171K+ subscribers and 81M+ views by treating content like a product—owning ideation, scripting, editing, and retention-driven iteration without the hype.",
     current: true,
   },
   {
-    role: "Independent Developer",
-    company: "Jouspace",
+    area: "products",
+    role: "Creator & Independent Engineer",
+    company: "Jouspace (Open Source · MIT)",
     period: "Sep 2025 — Present",
     location: "Greater Delhi Area, India",
     description:
-      "Build Jouspace from product idea to implementation across web and Android. Own the experience and engineering across React, TypeScript, Capacitor, optional Firebase sync, and a stateless AI runtime with streamed reflections through NVIDIA NIM.",
+      "Architected and shipped a privacy-first AI journaling app on Web (PWA) and Android (signed APK) from a single TypeScript codebase—featuring 5 SSE-streamed LLM capabilities via NVIDIA NIM on a stateless Cloudflare Workers edge runtime and a 156-test suite gating every build.",
     current: true,
   },
   {
-    role: "PM Intern",
-    company: "Pranayuv Technologies",
+    area: "teams",
+    role: "Project Management Intern (Brand & Growth)",
+    company: "Pranayuv Technologies Pvt. Ltd.",
     type: "Internship",
     period: "Mar 2026 — Aug 2026",
     location: "Vijayawada, Andhra Pradesh, India",
+    mode: "Remote",
     description:
-      "Built project tracking workflows in Notion and Asana, documentation repositories, and SOPs to make progress, ownership, and next steps easier to follow.",
+      "Executed patent research on software integration for products, synthesized findings into documented internal reviews, and coordinated cross-department deliverables across a 150-day engagement commended by the Technology Director.",
   },
   {
+    area: "teams",
     role: "AI Intern",
-    company: "1M1B (1 Million for 1 Billion)",
+    company: "1M1B · IBM SkillsBuild / AICTE",
     type: "Internship",
     period: "Dec 2025 — Jan 2026",
     location: "Greater Delhi Area, India",
+    mode: "Remote",
     description:
-      "Worked through the IBM SkillsBuild and 1M1B program, applying generative AI, IBM Granite models, and retrieval-augmented generation concepts to sustainability-focused problems.",
+      "Applied Agentic AI, IBM Granite models, and retrieval-augmented generation (RAG) systems to UN-SDG-aligned problems with hands-on responsible-AI implementation.",
+  },
+];
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    title: "AI Fluency for Builders",
+    issuer: "Anthropic",
+    date: "Jul 2026",
+  },
+  {
+    title: "Make Agentic AI Work for You",
+    issuer: "IBM",
+    date: "Jan 2026",
+  },
+  {
+    title: "OCI Certified Generative AI Professional",
+    issuer: "Oracle",
+    date: "Sep 2025",
+  },
+  {
+    title: "OCI Certified Data Science Professional",
+    issuer: "Oracle",
+    date: "2025",
+  },
+  {
+    title: "Microsoft Azure AI Essentials",
+    issuer: "Microsoft & LinkedIn",
   },
 ];
 
@@ -115,129 +170,222 @@ export const projects: Project[] = [
     title: "Jouspace",
     period: "Sep 2025 — Present",
     summary:
-      "A local-first journal that connects thoughts over time, with optional sync and AI reflections grounded in the entries you choose.",
+      "A privacy-first, open-source (MIT) AI journaling app for Web (PWA) and Android (APK) built on the thesis: AI useful with your data, not extractive of it.",
     highlights: [
-      "Built a shared React and TypeScript product for web and native Android using Capacitor",
-      "Kept local storage as the immediate source of truth, with optional Firebase identity and background Firestore sync",
-      "Separated context assembly, prompt construction, model access, and streamed delivery in a stateless AI runtime",
-      "Implemented five AI capabilities using NVIDIA NIM, with server-side credentials and Server-Sent Events",
-      "Added frontend and runtime tests, TypeScript validation, and GitHub Actions release workflows",
+      "Shipped Web (PWA) and signed Android (APK) builds from one TypeScript & React 19 codebase with CI/CD and a 156-test automated suite gating every release",
+      "Built 5 LLM-powered capabilities — chat, reflect, insight, summarize, and memory — with SSE token streaming and failure handling for timeouts and interrupted streams",
+      "Architected a stateless AI runtime on Cloudflare Workers edge — zero database, zero server-side retention of entries — paired with local-first storage and optional Firebase sync",
+      "Isolated model access behind a typed ModelGateway powered by NVIDIA NIM with server-side credentials and request cancellation",
     ],
     stack: [
-      "React",
+      "React 19",
       "TypeScript",
-      "Capacitor",
-      "Firebase",
+      "Capacitor (Android APK)",
+      "PWA / Offline",
       "Cloudflare Workers",
       "NVIDIA NIM",
-      "SSE",
-      "Vitest",
+      "Firebase Auth & Sync",
+      "SSE Streaming",
+      "Vitest (156 Tests)",
     ],
     featured: true,
-  },
-  {
-    index: "02",
-    title: "Interactive UPI QR Payment Experience",
-    period: "Dec 2024 — Feb 2025",
-    summary:
-      "An experimental web experience combining functional UPI QR generation with interactive frontend engineering and real-time visual effects.",
-    highlights: [
-      "Implemented dynamic UPI QR generation and payment identifier validation",
-      "Built a responsive Matrix-inspired interface with animated visual systems",
-      "Added voice-assisted interactions and configurable QR generation",
-      "Used Three.js to create interactive 3D effects and browser-based visual experiences",
-    ],
-    stack: ["HTML5", "CSS3", "JavaScript", "Three.js", "QR Code API"],
-  },
-];
-
-export const skillGroups = [
-  {
-    title: "AI Engineering",
-    skills: [
-      "AI Product Engineering",
-      "Generative AI",
-      "LLM Orchestration",
-      "RAG",
-      "Semantic Retrieval",
-      "AI Memory Systems",
-      "Agentic Systems",
-      "Prompt & Context Engineering",
-      "Tool / Capability Routing",
-      "AI Evaluation",
-      "NVIDIA NIM",
-      "Pinecone",
-    ],
-  },
-  {
-    title: "Product Engineering",
-    skills: [
-      "React Native",
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Expo",
-      "Expo Router",
-      "Node.js",
-      "Python",
-      "NativeWind",
-      "Zustand",
-      "TanStack Query",
-    ],
-  },
-  {
-    title: "Backend & Data",
-    skills: [
-      "Supabase",
-      "PostgreSQL",
-      "Pinecone",
-      "REST APIs",
-      "Edge Functions",
-      "Authentication",
-      "Streaming",
-      "Caching",
-      "Observability",
-      "Data Modeling",
-    ],
-  },
-  {
-    title: "Data & Analytics",
-    skills: [
-      "Python",
-      "pandas",
-      "NumPy",
-      "Scikit-learn",
-      "Power BI",
-      "DAX",
-      "Matplotlib",
-      "Seaborn",
-      "EDA",
-      "Data Visualization",
-    ],
-  },
-  {
-    title: "Product & Strategy",
-    skills: [
-      "Product Strategy",
-      "Product Architecture",
-      "Information Architecture",
-      "UX Strategy",
-      "Technical Decision-Making",
-      "MVP Scoping",
-      "Product Positioning",
-      "Growth Experimentation",
-      "Audience Analytics",
-      "Documentation & SOPs",
-    ],
   },
 ];
 
 export const education = {
   school: "Dr. A.P.J. Abdul Kalam Technical University",
-  degree: "Bachelor of Technology",
-  field: "Computer Science and Engineering (Data Science)",
+  degree: "Bachelor of Technology (B.Tech)",
+  field: "Computer Science & Engineering (Data Science)",
   period: "Aug 2023 — Mar 2027",
 };
+
+export const flagship = {
+  name: "Jouspace",
+  website: "https://jouspace-org.web.app/",
+  repository: "https://github.com/datascyther/Jouspace",
+  role: "Creator & Engineer (MIT)",
+  platforms: "Web (PWA) + Android (APK)",
+  screenshots: {
+    Home: {
+      image: "/images/jouspace/home.jpg",
+      alt: "Jouspace home screen showing memory-guided journal suggestions and recent entries",
+      caption:
+        "Pick up where you left off with recent entries and memory-guided prompts.",
+    },
+    Memory: {
+      image: "/images/jouspace/memory.jpg",
+      alt: "Jouspace memory screen connecting journal entries through recurring themes",
+      caption:
+        "Follow recurring themes across your journal entries over time.",
+    },
+    AI: {
+      image: "/images/jouspace/ai.jpg",
+      alt: "Jouspace AI screen with selected journal context and suggested reflection questions",
+      caption:
+        "Choose the exact entries you want to bring into a streamed AI reflection.",
+    },
+    Journal: {
+      image: "/images/jouspace/journal.jpg",
+      alt: "Jouspace journal editor with autosave and custom theme tags",
+      caption:
+        "Write offline-first in a focused editor with autosave and your own themes.",
+    },
+  },
+};
+
+export const engineeringDecisions = [
+  {
+    number: "01",
+    title: "Local first. Zero server retention.",
+    description:
+      "The interface reads and writes locally first. Optional Firestore sync mirrors entries in the background using timestamp merges and deletion tombstones, while the AI runtime retains zero entries.",
+    path: "src/store/cloudSync.ts",
+  },
+  {
+    number: "02",
+    title: "Stateless Cloudflare Workers edge.",
+    description:
+      "The client supplies selected journal context per request across 5 capabilities (chat, reflect, insight, summarize, memory). Shared modules serve both Express and Cloudflare Workers.",
+    path: "worker/src/handler.ts",
+  },
+  {
+    number: "03",
+    title: "Typed gateway + 156-test release gate.",
+    description:
+      "ModelGateway isolates NVIDIA NIM access, SSE streaming, timeouts, and cancellation behind strict types, backed by 156 automated tests gating CI/CD builds.",
+    path: "server/gateway/ModelGateway.ts",
+  },
+];
+
+export const pipeline = [
+  {
+    name: "Validate",
+    detail:
+      "Check the request before it reaches the model. Zod schemas bound message history, selected entries, and capability-specific inputs across all 5 AI modes.",
+    path: "server/schemas.ts",
+    label: "Typed request boundary",
+  },
+  {
+    name: "Context",
+    detail:
+      "Assemble only the user-selected entries and personalization into request context—no server database and zero server-side retention.",
+    path: "server/context/ContextAssembler.ts",
+    label: "Explicit user-chosen context",
+  },
+  {
+    name: "Prompt",
+    detail:
+      "Build capability-specific instructions (chat, reflect, insight, summarize, memory) through a shared layer running identically in local dev and Cloudflare Workers.",
+    path: "server/prompt/PromptAssembler.ts",
+    label: "5-capability prompt assembly",
+  },
+  {
+    name: "Model",
+    detail:
+      "Route completions through a typed ModelGateway backed by NVIDIA NIM—keeping API keys server-side with timeout and abort handling.",
+    path: "server/gateway/ModelGateway.ts",
+    label: "Provider abstraction & resilience",
+  },
+  {
+    name: "Stream",
+    detail:
+      "Deliver tokens incrementally via Server-Sent Events (SSE), gracefully handling interrupted streams so reflections feel immediate.",
+    path: "server/stream/StreamController.ts",
+    label: "Incremental SSE delivery",
+  },
+];
+
+export type WorkCategory = "Product" | "Videos" | "Writing";
+export type WorkAspect = "landscape-3-2" | "classic-5-4" | "portrait-4-5";
+
+export interface WorkItem {
+  id: string;
+  index: string;
+  title: string;
+  category: WorkCategory;
+  categoryLabel: string;
+  description: string;
+  period: string;
+  aspect: WorkAspect;
+  href: string;
+  external?: boolean;
+  image?: string;
+  imageAlt?: string;
+  posterTags?: string[];
+}
+
+export const workItems: WorkItem[] = [
+  {
+    id: "jouspace",
+    index: "01",
+    title: "Jouspace",
+    category: "Product",
+    categoryLabel: "Open-Source AI App · PWA + Android",
+    description:
+      "Privacy-first AI journaling app with 5 SSE-streamed LLM capabilities, stateless Cloudflare Workers runtime, and a 156-test suite.",
+    period: "Sep 2025 — Present",
+    aspect: "landscape-3-2",
+    href: "/work/jouspace",
+    image: "/images/jouspace/home.jpg",
+    imageAlt:
+      "Jouspace home screen showing memory-guided journal suggestions and recent entries",
+  },
+  {
+    id: "chatbots-video",
+    index: "02",
+    title: "Why Big Tech Is Secretly Replacing Chatbots",
+    category: "Videos",
+    categoryLabel: "YouTube · 171K+ Subs / 81M+ Views",
+    description:
+      "Explaining AI without the hype—examining why conversational wrappers are giving way to embedded, agentic product workflows.",
+    period: "@madewithnk",
+    aspect: "classic-5-4",
+    href: featuredVideo.url,
+    external: true,
+    image: featuredVideo.image,
+    imageAlt: "Thumbnail for Why Big Tech Is Secretly Replacing Chatbots on YouTube",
+  },
+  {
+    id: "substack-writing",
+    index: "03",
+    title: "Writing on Life, Ideas & Human Nature",
+    category: "Writing",
+    categoryLabel: "Essays · Substack (@madewithnk)",
+    description:
+      "Writing things from life and questioning almost everything—essays on human nature, ideas, and quiet contradictions.",
+    period: "Ongoing",
+    aspect: "portrait-4-5",
+    href: profile.substack,
+    external: true,
+    posterTags: ["Substack", "Human Nature", "Ideas", "Questioning"],
+  },
+];
+
+export const jouspaceTldr =
+  "Thesis: AI should be useful with your data, not extractive of it. Jouspace is an open-source (MIT) AI journaling app shipped on Web (PWA) and Android (APK) with local-first storage, zero server-side entry retention on Cloudflare Workers, 5 SSE-streamed LLM capabilities, and 156 automated tests gating every build.";
+
+export const jouspaceComparison = [
+  {
+    conventional: "Require an account and cloud round-trip before saving",
+    jouspace: "Offline-first local storage (PWA + APK); optional Firestore sync",
+    why: "Capturing a thought should be instant, private, and work without a network.",
+  },
+  {
+    conventional: "Retain user journals in a backend database for AI features",
+    jouspace: "Stateless Cloudflare Workers edge runtime — zero server-side retention",
+    why: "AI stays useful with the exact entries you choose, never extractive of your archive.",
+  },
+  {
+    conventional: "Single generic chat box coupled directly to a client SDK",
+    jouspace: "5 dedicated LLM modes (chat, reflect, insight, summarize, memory) via typed ModelGateway",
+    why: "Keeps NVIDIA NIM credentials server-side with timeout, abort, and interrupted-stream recovery.",
+  },
+  {
+    conventional: "Ship prompt and sync changes manually without guardrails",
+    jouspace: "Automated 156-test suite + CI/CD gating signed Android & Web releases",
+    why: "Keeps local-cloud conflict resolution and LLM boundaries honest as the app evolves.",
+  },
+];
 
 export const marqueeItems = [
   "AI Product Engineering",
@@ -250,104 +398,4 @@ export const marqueeItems = [
   "Personal Intelligence",
   "Agentic Systems",
   "Product Strategy",
-];
-
-export const flagship = {
-  name: "Jouspace",
-  website: "https://jouspace-org.web.app/",
-  repository: "https://github.com/datascyther/Jouspace",
-  role: "Independent Developer",
-  platforms: "Web + Android",
-  screenshots: [
-    {
-      name: "Home",
-      image: "/images/jouspace/home.jpg",
-      alt: "Jouspace home screen showing memory-guided journal suggestions and recent entries",
-      caption:
-        "A thoughtful starting point. Pick up where your last thought left off.",
-    },
-    {
-      name: "Memory",
-      image: "/images/jouspace/memory.jpg",
-      alt: "Jouspace memory screen connecting journal entries through recurring themes",
-      caption:
-        "A thread through your thinking. Connected entries, themes, and reflection prompts.",
-    },
-    {
-      name: "AI",
-      image: "/images/jouspace/ai.jpg",
-      alt: "Jouspace AI screen with selected journal context and suggested reflection questions",
-      caption:
-        "Reflection with context. Bring selected entries into the conversation.",
-    },
-    {
-      name: "Journal",
-      image: "/images/jouspace/journal.jpg",
-      alt: "Jouspace journal editor with autosave and custom theme tags",
-      caption:
-        "Space for the words. A focused editor with autosave and personal themes.",
-    },
-  ],
-};
-
-export const engineeringDecisions = [
-  {
-    number: "01",
-    title: "Local first. Cloud optional.",
-    description:
-      "The interface reads and writes locally. Firestore mirrors entries in the background for signed-in users, with timestamp-based merges and deletion tombstones to keep devices in agreement.",
-    path: "src/store/cloudSync.ts",
-  },
-  {
-    number: "02",
-    title: "A stateless intelligence layer.",
-    description:
-      "The client supplies journal context per request. Shared context and prompt modules serve both Express and Cloudflare Workers, separating product logic from the transport.",
-    path: "worker/src/handler.ts",
-  },
-  {
-    number: "03",
-    title: "A deliberate model boundary.",
-    description:
-      "A typed gateway isolates model access from the rest of the runtime. NVIDIA NIM is the implemented provider; the interface supports cancellation and streamed delivery.",
-    path: "server/gateway/ModelGateway.ts",
-  },
-];
-
-export const pipeline = [
-  {
-    name: "Validate",
-    detail:
-      "Check the request before it reaches the model. Zod schemas bound the message history, entries, and capability-specific inputs.",
-    path: "server/schemas.ts",
-    label: "Typed request boundary",
-  },
-  {
-    name: "Context",
-    detail:
-      "Assemble client-supplied entries and personalization into the context for the requested capability. The assembler also supports seed context for development.",
-    path: "server/context/ContextAssembler.ts",
-    label: "Journal context assembly",
-  },
-  {
-    name: "Prompt",
-    detail:
-      "Build capability-specific instructions and messages through a shared prompt layer, used by both the development server and the Worker runtime.",
-    path: "server/prompt/PromptAssembler.ts",
-    label: "Shared prompt construction",
-  },
-  {
-    name: "Model",
-    detail:
-      "Route model access through a typed gateway. NVIDIA NIM supplies completions; credentials stay on the server rather than in the frontend.",
-    path: "server/gateway/ModelGateway.ts",
-    label: "Provider abstraction",
-  },
-  {
-    name: "Stream",
-    detail:
-      "Deliver the response incrementally through Server-Sent Events. The product can render a reflection as tokens arrive instead of waiting for the whole response.",
-    path: "server/stream/StreamController.ts",
-    label: "Incremental delivery",
-  },
 ];

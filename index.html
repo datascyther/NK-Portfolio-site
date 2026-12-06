@@ -11,53 +11,24 @@
     />
     <meta
       name="description"
-      content="NK — AI Product Engineer. Explore Jouspace and the product thinking, AI systems, and engineering behind my work."
+      content="Nishant K. (NK) · Building AI products · Explaining AI without the hype (171K+ Subscribers / 81M+ Views) · Writing about life, ideas & human nature."
     />
-    <meta
-      name="theme-color"
-      content="#111210"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta
-      name="theme-color"
-      content="#f7f6f2"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#f1f1f1" />
+    <meta name="color-scheme" content="light" />
     <meta name="format-detection" content="telephone=no" />
-    <title>NK</title>
-    <script>
-      (function () {
-        try {
-          var t =
-            localStorage.getItem("nk-theme") ||
-            (window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark");
-          document.documentElement.classList.toggle("light", t === "light");
-          // Keep theme-color in sync for browser chrome
-          var meta = document.querySelector(
-            'meta[name="theme-color"]:not([media])',
-          );
-          if (!meta) {
-            meta = document.createElement("meta");
-            meta.setAttribute("name", "theme-color");
-            document.head.appendChild(meta);
-          }
-          meta.setAttribute("content", t === "light" ? "#f7f6f2" : "#111210");
-        } catch (e) {}
-      })();
-    </script>
+    <title>madewithnk · Nishant K. (Portfolio 2026)</title>
     <link
       rel="preload"
-      href="/fonts/PPNeueMontreal-Variable.woff2"
+      href="/fonts/inter-reference-400.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <link rel="preload" href="/fonts/bricolage-reference-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-reference-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/sahor/entry.tsx"></script>
   </body>
 </html>

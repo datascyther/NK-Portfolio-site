@@ -99,9 +99,9 @@ export function SectionLabel({ index, title }: { index: string; title: string })
   return (
     <Reveal y={20}>
       <div className="flex items-center gap-4 mb-10 md:mb-16">
-        <span className="font-mono text-xs text-neutral-500 tracking-widest">{index}</span>
-        <span className="h-px flex-1 max-w-16 bg-neutral-800" />
-        <span className="font-mono text-xs uppercase tracking-[0.3em] text-neutral-400">
+        <span className="font-mono text-xs text-[color:var(--muted)] tracking-widest">{index}</span>
+        <span className="h-px flex-1 max-w-16 bg-[var(--line)]" />
+        <span className="font-mono text-xs uppercase tracking-[0.3em] text-[color:var(--muted)]">
           {title}
         </span>
       </div>
@@ -132,21 +132,21 @@ export function SectionHeader({
     <div className="mb-14 md:mb-20">
       <Reveal y={16}>
         <div className="flex items-center gap-4">
-          <span className="font-mono text-[11px] text-neutral-500 tracking-widest">
+          <span className="font-mono text-[11px] text-[color:var(--muted)] tracking-widest">
             ({index})
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-neutral-400">
+          <span className="font-mono text-[11px] uppercase tracking-[0.35em] text-[color:var(--muted)]">
             {kicker}
           </span>
           {reduced ? (
-            <span className="h-px flex-1 bg-neutral-800" />
+            <span className="h-px flex-1 bg-[var(--line)]" />
           ) : (
             <motion.span
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 1.1, ease, delay: 0.15 }}
-              className="h-px flex-1 bg-neutral-800 origin-left"
+              className="h-px flex-1 bg-[var(--line)] origin-left"
             />
           )}
         </div>
@@ -154,7 +154,7 @@ export function SectionHeader({
       <h2 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-[1.02]">
         <TextReveal text={title} delay={0.1} />{" "}
         {accent && (
-          <span className="font-serif-display italic font-normal text-neutral-400 tracking-tight">
+          <span className="font-serif-display italic font-normal text-[color:var(--muted)] tracking-tight">
             <TextReveal text={accent} delay={0.25} />
           </span>
         )}

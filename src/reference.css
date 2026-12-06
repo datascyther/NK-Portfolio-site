@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+.nav-status { white-space: nowrap; }
+.nav-thinking-mark { font-size: 1rem; }
+.site-header .nav-status-label { display: inline; }
+.hero-shell { justify-content: flex-start; }
+.hero-top { padding-top: clamp(20px, 4vw, 55px); }
+.hero-stage { align-items: center; margin-top: clamp(16px, 4vw, 64px); }
+.hero-mac-stage {
+  width: min(100%, 525px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.hero-mac-screen { aspect-ratio: 1110 / 915; background: transparent; }
+.hero-mac-screen img {
+  object-fit: contain;
+  clip-path: polygon(18% 72%, 28% 72%, 28% 7%, 73% 7%, 73% 71%, 78% 71%, 83% 85%, 83% 100%, 18% 100%);
+  mask-image: linear-gradient(#000 0 77%, #000a 86%, transparent 100%);
+}
+.hero-mac-stage:hover .hero-mac-screen img { transform: none; }
+.hero-hello-overlay {
+  inset: 25% auto auto 40%;
+  width: 22%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  color: #171717;
+}
+.hero-hello-svg { width: 100%; height: auto; }
+
+.site-footer .footer-tagline {
+  margin-bottom: clamp(24px, 4vw, 60px);
+  font: italic 400 clamp(82px, 16vw, 230px)/.84 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.05em;
+  color: var(--color-text-primary);
+}
+.site-footer .footer-tagline em { font-style: inherit; }
+.site-footer .footer-grid > * { min-width: 0; }
+.site-footer .footer-email-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; }
+.site-footer .footer-email-link svg { width: 15px; height: 15px; }
+.footer-quick { display: flex; flex-wrap: wrap; gap: 16px; }
+.site-footer .text-link, .site-footer .button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14px;
+}
+.site-footer .text-link:hover { text-decoration: underline; }
+.site-footer .text-link svg, .site-footer .button svg { width: 15px; height: 15px; }
+.site-footer .button { background: #252525; color: #fff; padding-inline: 12px; }
+.site-footer .button:hover { background: #000; }
+.site-footer .form-field textarea { width: 100%; min-height: 112px; }
+.site-footer .form-field label { display: block; margin-bottom: 6px; }
+.footer-feedback { min-height: 1.5em; font-size: 14px; }
+.footer-top svg { transform: rotate(-90deg); }
+
+.case-content-col { grid-template-columns: minmax(0, 1fr); }
+.comparison-table :is(th, td), .decision-source, .architecture-stage code { overflow-wrap: anywhere; }
+.comparison-table td > span { display: none; }
+@media (max-width: 560px) {
+  .site-header .nav-bar { grid-template-columns: auto 1fr; gap: 0; }
+  .site-header .nav-status { grid-area: 1 / 2; }
+  .site-header .nav-links { display: flex; grid-area: 2 / 1 / auto / 3; justify-content: start; gap: 16px; }
+  .hero-disciplines { gap: 6px; font-size: clamp(10px, 3.2vw, 13px); }
+  .hero-top { padding-top: 10px; }
+  .hero-section { min-height: auto; }
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table td { display: block; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .comparison-table tbody tr { padding: 12px; border-bottom: 1px solid #ccc; }
+  .comparison-table td { padding: 5px 0; border: 0; }
+  .comparison-table td > span { display: block; font-size: 12px; font-weight: 600; }
+}
+
+.hero-disciplines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
